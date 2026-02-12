@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Birthday Picks 💛</title>
+
+<style>
+:root { --bg:#0b0f17; --card:#111827; --text:#e5e7eb; --muted:#9ca3af; --accent:#fbbf24; }
+* { box-sizing: border-box; }
+
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:radial-gradient(1200px 800px at 20% 0%, #1f2937 0%, var(--bg) 55%);
+  color:var(--text);
+  padding:22px;
+}
+
+.wrap{ max-width:900px; margin:0 auto; display:grid; gap:14px; }
+
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));
+  border:1px solid rgba(255,255,255,0.10);
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 12px 40px rgba(0,0,0,0.35);
+}
+
+h1{ margin:0 0 8px; font-size:26px; }
+h2{ margin:0 0 10px; font-size:15px; }
+p{ margin:8px 0; color:var(--muted); line-height:1.6; }
+
+.grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:14px; }
+@media (max-width:850px){ .grid{ grid-template-columns:1fr; } }
+
+.q{ margin-top:14px; padding-top:12px; border-top:1px dashed rgba(255,255,255,0.18); }
+
+.options{ display:grid; gap:10px; }
+
+label.option{
+  display:flex; gap:10px; align-items:center;
+  padding:10px 12px; border-radius:12px;
+  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(17,24,39,0.55);
+  cursor:pointer;
+  transition: transform .08s ease, border-color .12s ease, background .12s ease;
+}
+label.option:hover{ transform: translateY(-1px); border-color: rgba(251,191,36,0.35); background: rgba(17,24,39,0.65); }
+
+input[type="radio"], input[type="checkbox"]{ transform:scale(1.1); }
+
+input[type="text"], textarea{
+  width:100%;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.14);
+  background:rgba(0,0,0,0.25);
+  color:var(--text);
+  outline:none;
+}
+
+textarea{ min-height:86px; resize:vertical; }
+
+.row{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+@media (max-width:640px){ .row{ grid-template-columns:1fr; } }
+
+.btns{ display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+
+button{
+  border:0; border-radius:12px; padding:10px 14px;
+  font-weight:650; cursor:pointer;
+  transition: transform .08s ease, filter .12s ease;
+}
+button:active{ transform: scale(0.98); }
+button:hover{ filter: brightness(1.05); }
+
+.primary{ background:var(--accent); color:#111827; }
+.danger{ background:rgba(239,68,68,0.18); border:1px solid rgba(239,68,68,0.35); color:var(--text); }
+
+.previewTitle{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+
+.pill{
+  display:inline-block; padding:6px 10px; border-radius:999px;
+  background:rgba(251,191,36,0.14); border:1px solid rgba(251,191,36,0.35);
+  font-size:12px;
+}
+
+.out{
+  margin-top:10px; padding:12px; border-radius:12px;
+  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(0,0,0,0.25);
+  white-space:pre-wrap;
+}
+
+.muted{ color:var(--muted); font-size:12px; }
+
+.hk{
+  display:flex; gap:10px; align-items:center; justify-content:space-between;
+  padding:12px; border-radius:14px;
+  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(17,24,39,0.45);
+  margin-top:12px;
+}
+
+.hk .count{ font-weight:750; min-width: 22px; text-align:center; }
+
+/* floating kisses + hugs */
+.float{
+  position:fixed; inset:0;
+  pointer-events:none; overflow:hidden;
+  z-index: 9999;
+}
+.heart{
+  position:absolute;
+  font-size:22px;
+  opacity:0;
+  animation:rise 1.6s ease-out forwards;
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,0.25));
+}
+@keyframes rise{
+  0%{ transform:translateY(0) scale(0.85) rotate(-8deg); opacity:0; }
+  12%{ opacity:1; }
+  100%{ transform:translateY(-160px) scale(1.35) rotate(10deg); opacity:0; }
+}
+
+/* tiny pulse for +1 */
+.pulse{ animation:pulse .22s ease-out; }
+@keyframes pulse{
+  0%{ transform: scale(1); }
+  60%{ transform: scale(1.03); }
+  100%{ transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+<div class="float" id="float"></div>
+
+<div class="wrap">
+
+<div class="card">
+<h1>Happy belated birthday 💛</h1>
+<p>
+I didn’t plan anything for you in January, and you deserved more effort from me.
+I’ve been thinking about that.
+So this time, I want to do it properly.
+Tell me what you’d genuinely enjoy. I want it to feel thoughtful.
+</p>
+<div class="pill">Live preview on the right</div>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<form id="form">
+
+<div class="q">
+<h2>1) Gift. Tell me what you actually want.</h2>
+<div class="options">
+<label class="option"><input type="radio" name="gift" value="Watch ⌚">Watch ⌚</label>
+<label class="option"><input type="radio" name="gift" value="Remote control car (I know it sounds kiddish but I have been getting so many car options on my Insta lately) 🏎️">Remote control car (I know it sounds kiddish but I have been getting so many car options on my Insta lately) 🏎️</label>
+<label class="option"><input type="radio" name="gift" value="LEGO set 🧱">LEGO set 🧱</label>
+<label class="option"><input type="radio" name="gift" value="Please tell me what you want ✍️">Please tell me what you want ✍️</label>
+</div>
+
+<div style="margin-top:10px;">
+<input type="text" name="giftOther" id="giftOther" placeholder="Write exactly what you want (brand, model, link, anything)" disabled />
+</div>
+</div>
+
+<div class="q">
+<h2>2) Cake. Biscoff only 😌</h2>
+<div class="options">
+<label class="option"><input type="radio" name="cake" value="Biscoff cheesecake 🍰">Biscoff cheesecake 🍰</label>
+<label class="option"><input type="radio" name="cake" value="Biscoff chocolate cake 🎂">Biscoff chocolate cake 🎂</label>
+<label class="option"><input type="radio" name="cake" value="Biscoff cupcakes 🧁">Biscoff cupcakes 🧁</label>
+</div>
+</div>
+
+<div class="q">
+<h2>3) Chocolate</h2>
+<div class="row">
+<div class="options">
+<label class="option"><input type="checkbox" name="chocType" value="Milk">Milk</label>
+<label class="option"><input type="checkbox" name="chocType" value="Dark">Dark</label>
+<label class="option"><input type="checkbox" name="chocType" value="White">White</label>
+</div>
+<div class="options">
+<label class="option"><input type="radio" name="nuts" value="With nuts">With nuts</label>
+<label class="option"><input type="radio" name="nuts" value="No nuts">No nuts</label>
+<label class="option"><input type="radio" name="nuts" value="Does not matter">Does not matter</label>
+</div>
+</div>
+</div>
+
+<div class="q">
+<h2>4) Flowers or plant?</h2>
+<div class="options">
+<label class="option"><input type="radio" name="green" value="Flowers 💐">Flowers 💐</label>
+<label class="option"><input type="radio" name="green" value="Plant 🪴">Plant 🪴</label>
+</div>
+</div>
+
+<div class="q">
+<h2>5) Where should I send it?</h2>
+<input type="text" name="address" placeholder="Full delivery address (with ZIP/PIN code)" />
+</div>
+
+<div class="q">
+<h2>6) What makes you happiest with me?</h2>
+<textarea name="note" placeholder="Tell me honestly"></textarea>
+</div>
+
+<div class="hk">
+<div>
+<div><b>Virtual hugs and kisses</b></div>
+<div class="muted">Tap it. I’m saving the real ones for summer. 💋🫂</div>
+</div>
+<div style="display:flex; gap:10px; align-items:center;">
+<div class="count" id="hkCount">0</div>
+<button type="button" class="primary" id="hkBtn">+1 💋🫂</button>
+</div>
+</div>
+
+<div class="btns">
+<button class="primary" type="button" id="copyBtn">Copy and send</button>
+<button class="danger" type="reset">Reset</button>
+</div>
+
+</form>
+</div>
+
+<div class="card">
+<div class="previewTitle">
+<h2 style="margin:0;">Preview</h2>
+<span class="pill">This is what you send back</span>
+</div>
+<div id="out" class="out">Choose things on the left.</div>
+</div>
+
+</div>
+</div>
+
+<script>
+const form=document.getElementById('form');
+const out=document.getElementById('out');
+const giftOther=document.getElementById('giftOther');
+const hkBtn=document.getElementById('hkBtn');
+const hkCountEl=document.getElementById('hkCount');
+const float=document.getElementById('float');
+const copyBtn=document.getElementById('copyBtn');
+
+let hkCount=0;
+
+function getCheckedValues(name){
+  return [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value);
+}
+function getSingleValue(name){
+  const el=form.querySelector(`input[name="${name}"]:checked`);
+  return el?el.value:"(not picked)";
+}
+function getText(name){
+  const el=form.querySelector(`[name="${name}"]`);
+  return el&&el.value.trim()?el.value.trim():"(blank)";
+}
+
+function buildMessage(){
+  const chocTypes=getCheckedValues("chocType");
+  const gift=getSingleValue("gift");
+  const giftDetail=gift.startsWith("Please tell")?getText("giftOther"):gift;
+
+  return `Birthday Picks
+
+Gift: ${giftDetail}
+Cake: ${getSingleValue("cake")}
+Chocolate: ${chocTypes.length?chocTypes.join(", "):"(not picked)"} | Nuts: ${getSingleValue("nuts")}
+Flowers or plant: ${getSingleValue("green")}
+Delivery address: ${getText("address")}
+What makes you happiest with me: ${getText("note")}
+
+Virtual hugs and kisses: ${hkCount}`;
+}
+
+function updatePreview(){ out.textContent=buildMessage(); }
+
+function syncGiftOther(){
+  const gift=getSingleValue("gift");
+  giftOther.disabled=!gift.startsWith("Please tell");
+  if(!gift.startsWith("Please tell")) giftOther.value="";
+}
+
+function popEmojiBurst(n=1){
+  for(let i=0;i<n;i++){
+    const el=document.createElement('div');
+    el.className='heart';
+    el.textContent = (Math.random()>0.5) ? '💋' : '🫂';
+    const x = Math.random()*(window.innerWidth-30);
+    const y = window.innerHeight - 80 - Math.random()*40;
+    el.style.left = x+'px';
+    el.style.top = y+'px';
+    float.appendChild(el);
+    requestAnimationFrame(()=>{ el.style.opacity=1; });
+    setTimeout(()=>el.remove(), 1700);
+  }
+}
+
+hkBtn.addEventListener('click',()=>{
+  hkCount++;
+  hkCountEl.textContent=hkCount;
+
+  hkBtn.classList.remove('pulse');
+  void hkBtn.offsetWidth;
+  hkBtn.classList.add('pulse');
+
+  popEmojiBurst(2);
+  updatePreview();
+});
+
+form.addEventListener('change',()=>{syncGiftOther();updatePreview();});
+form.addEventListener('input',()=>{syncGiftOther();updatePreview();});
+
+copyBtn.addEventListener('click',async()=>{
+  const text = buildMessage();
+  try{
+    await navigator.clipboard.writeText(text);
+    popEmojiBurst(6);
+    alert("Copied. Now send it back to me 💛");
+  }catch(e){
+    alert("Copy didn’t work here. You can select the text in Preview and copy it.");
+  }
+});
+
+form.addEventListener('reset',()=>{
+  setTimeout(()=>{
+    hkCount=0;
+    hkCountEl.textContent="0";
+    syncGiftOther();
+    updatePreview();
+  },0);
+});
+
+syncGiftOther();
+updatePreview();
+</script>
+
+</body>
+</html>
